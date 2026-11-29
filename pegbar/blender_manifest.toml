@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "pegbar"
+version = "0.15.1"
+name = "Pegbar by Coffee Cat"
+tagline = "Friendly 2D frame-by-frame animation tools for Grease Pencil"
+maintainer = "Coffee Cat Studio"
+type = "add-on"
+
+website = "https://coffeecat.com.br"
+
+tags = ["Animation", "Grease Pencil"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Coffee Cat Studio"]
+
+[permissions]
+files = "Import/export palettes, brushes, images, PSD and video"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.0 — Split into three add-ons
+At the request of the extensions.blender.org reviewers, Pegbar is now three independent add-ons, each with its own page, so you only install what you use. Nothing was removed; the code was also split into small modules.
+- **Pegbar by Coffee Cat** (`pegbar`): the 2D workspace, drawings, timing, onion skin, light table, flipping, inbetweens, cycles, X-sheet, canvas tools, audio and lip-sync, team settings.
+- **Pegbar Palettes & Brushes** (`pegbar_palettes_brushes` 0.1.0): color palettes (Photoshop, Procreate, Krita, GIMP, Toon Boom Harmony, JSON), global line/paint colors, stabilizer and pen-pressure presets, .abr / Procreate brush import.
+- **Pegbar Export** (`pegbar_export` 0.1.0): MP4 / PNG / GIF / drawings export and the bridge to Photoshop (PSD), Krita and Clip Studio.
+- Each add-on works alone. When the main Pegbar is installed, the other two follow its language and its right-column dock option; otherwise they use their own language setting.
+- Their panels now appear as their own panels in the Pegbar sidebar tab, below the main panel.
+- "Save my settings" no longer includes imported brushes (they belong to Pegbar Palettes & Brushes); palettes and layer templates are still saved. Loading a team file refreshes the palette list when Pegbar Palettes & Brushes is installed.
+
 ## 0.15.1
 - **Support Pegbar** panel (folded by default) and a button in the add-on preferences with the Buy Me a Coffee link. Pegbar stays free.
 

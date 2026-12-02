@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "pegbar"
-version = "0.15.1"
+version = "0.16.0"
 name = "Pegbar by Coffee Cat"
 tagline = "Friendly 2D frame-by-frame animation tools for Grease Pencil"
 maintainer = "Coffee Cat Studio"
@@ -17,4 +17,4 @@ license = ["SPDX:GPL-3.0-or-later"]
 copyright = ["2026 Coffee Cat Studio"]
 
 [permissions]
-files = "Import/export palettes, brushes, images, PSD and video"
+files = "Save and load settings, templates and the drawing library"

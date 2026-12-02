@@ -13,7 +13,7 @@ Copie e cole cada campo no formulário de envio. O site lê nome, tagline, tags,
 | License | GPL-3.0-or-later |
 | Blender mínimo | 5.0.0 |
 | Website | https://coffeecat.com.br |
-| Permissions | files: Import/export palettes, brushes, images, PSD and video |
+| Permissions | files: Save and load settings, templates and the drawing library |
 
 ## Description (cole no campo de descrição — aceita Markdown)
 
@@ -34,10 +34,9 @@ Pegbar turns Grease Pencil into a friendly 2D frame-by-frame animation desk. It 
 **Animator comforts**
 - Canvas rotation (Ctrl+Alt+drag), canvas flip that never reaches the render, live mirrored drawing, drawing pivot.
 - 12F field chart, safe areas, format presets (YouTube, Reels, Square, Feed, Cinema), layer templates.
-- Palettes from Photoshop, Procreate, Krita, GIMP and Toon Boom Harmony with global line and paint colors; stabilizer and pen-pressure presets; .abr / Procreate brush import.
 - Audio waveform, drawing library and lip-sync from audio or Rhubarb / Papagayo.
-- Export to MP4, PNG, GIF; bridge to Photoshop (layered PSD), Krita and Clip Studio, and bring finished art back.
-- Team settings: share palettes, templates, brushes, shortcuts and options as one zip.
+- Companion add-ons (optional, installed separately): **Pegbar Palettes & Brushes** and **Pegbar Export**.
+- Team settings: share palettes, templates, shortcuts and options as one zip.
 - Toon Boom Harmony and TVPaint shortcut presets. Interface in English, Portuguese and Spanish.
 
 Manual: https://coffeecat.com.br/pegbar-blender/manual-en.html
@@ -45,7 +44,7 @@ Manual: https://coffeecat.com.br/pegbar-blender/manual-en.html
 ## Outros campos
 - **Support / issues:** https://github.com/danilars-maker/pegbar-blender/issues
 - **Source:** https://github.com/danilars-maker/pegbar-blender
-- **Release notes da 0.15.1:** use o bloco "Highlights" do arquivo `RELEASE-0.15.1.md`.
+- **Release notes da 0.16.0:** use o bloco "Highlights" do arquivo `RELEASE-0.15.1.md`.
 
 ## Imagens
 - **Ícone:** quadrado, 256×256 PNG (pode ser o gatinho Coffee Cat com um lápis).
@@ -55,7 +54,7 @@ Manual: https://coffeecat.com.br/pegbar-blender/manual-en.html
 ## Checklist antes de enviar
 - [ ] Conta criada em extensions.blender.org (login com a Blender ID).
 - [ ] Zip testado num Blender 5.x limpo (instalar, Criar cena 2D, desenhar, exportar MP4).
-- [ ] Versão no manifesto igual à do zip (`0.15.1`).
+- [ ] Versão no manifesto igual à do zip (`0.16.0`).
 - [ ] O add-on não baixa nada da internet sozinho (a Pegbar não baixa — ok). Se um dia baixar, o manifesto precisa declarar `[permissions]`.
 - [x] Permissão de arquivos declarada no manifesto (desde a 0.14.1) e zip validado com a ferramenta oficial do Blender.
 - [ ] Texto, ícone e imagens prontos.

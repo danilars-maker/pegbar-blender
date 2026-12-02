@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "pegbar_export"
+version = "0.1.0"
+name = "Pegbar Export"
+tagline = "Export video, GIF and PSD from 2D Grease Pencil animation"
+maintainer = "Coffee Cat Studio"
+type = "add-on"
+
+website = "https://coffeecat.com.br"
+
+tags = ["Grease Pencil", "Import-Export"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Coffee Cat Studio"]
+
+[permissions]
+files = "Export images, PSD, GIF and video"

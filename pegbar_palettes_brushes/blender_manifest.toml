@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "pegbar_palettes_brushes"
+version = "0.1.0"
+name = "Pegbar Palettes & Brushes"
+tagline = "Toon Boom style palettes and brush import for Grease Pencil"
+maintainer = "Coffee Cat Studio"
+type = "add-on"
+
+website = "https://coffeecat.com.br"
+
+tags = ["Grease Pencil", "Paint"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Coffee Cat Studio"]
+
+[permissions]
+files = "Import and export palettes and brushes (Photoshop, Procreate)"

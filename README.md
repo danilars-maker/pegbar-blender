@@ -18,13 +18,20 @@ Pegbar turns Blender 5's Grease Pencil into a 2D animation desk: a "New drawing"
 - **Cycles**: in order, ping-pong or random, linked or independent.
 - **Canvas**: canvas rotation (Ctrl+Alt+drag), canvas flip that never reaches the render, live mirrored drawing, drawing pivot, 12F field chart, safe areas, format presets (YouTube, Reels, Square, Feed, Cinema).
 - **Layers**: layer templates (classic, character + background, storyboard, your own) and layer pegbars (parenting).
-- **Colors and stroke**: palettes from Photoshop (.aco/.ase), Procreate (.swatches), Krita (.kpl), GIMP (.gpl), Toon Boom Harmony (.plt) and JSON, global line/paint colors, stabilizer and pen pressure presets, .abr/Procreate brush import.
 - **Audio and lip-sync**: waveform in the timeline, scrubbing, drawing library (hands, eyes, mouths), mouths from audio loudness or from Rhubarb / Papagayo files.
-- **Export**: MP4, PNG sequence, light GIF, drawings only — transparent background, stop at the last drawing.
-- **Bridge**: send to Photoshop as a Pegbar-style PSD ([ANIM] groups, exposure in layer names), to Krita / Clip Studio as image sequences, or as drawings + exposure sheet CSV; bring finished art back as an image sequence.
 - **Shortcuts**: keep Blender's keys, or use Toon Boom Harmony or TVPaint style.
 - **Startup**: open 2D files in the Pegbar workspace and make your setup the startup file (your old one is backed up).
-- **Team settings**: save palettes, templates, brushes, shortcuts and options in one zip and load it on any computer — same setup for the whole team, and a backup for you.
+- **Team settings**: save palettes, templates, shortcuts and options in one zip and load it on any computer — same setup for the whole team, and a backup for you.
+
+## Three add-ons, install what you need
+
+| Add-on | What it does | Folder |
+|---|---|---|
+| **Pegbar by Coffee Cat** | The 2D desk: workspace, drawings, timing, onion skin, light table, inbetweens, cycles, X-sheet, canvas tools, lip-sync | [`pegbar/`](pegbar) |
+| **Pegbar Palettes & Brushes** | Color palettes from Photoshop, Procreate, Krita, GIMP and Toon Boom Harmony (.plt); global line/paint colors; stabilizer and pressure presets; .abr / Procreate brush import | [`pegbar_palettes_brushes/`](pegbar_palettes_brushes) |
+| **Pegbar Export** | MP4, PNG, GIF and drawings export; bridge to Photoshop (layered PSD), Krita and Clip Studio, and back | [`pegbar_export/`](pegbar_export) |
+
+Each one works alone. Together they share the language of the main add-on.
 
 ## Install
 
@@ -37,7 +44,7 @@ Set the language in **Edit › Preferences › Add-ons › Pegbar**.
 
 ## Building from source
 
-The add-on lives in [`pegbar/`](pegbar). To make an installable zip:
+Each add-on lives in its own folder (`pegbar/`, `pegbar_palettes_brushes/`, `pegbar_export/`). To make an installable zip of one:
 
 ```bash
 cd pegbar

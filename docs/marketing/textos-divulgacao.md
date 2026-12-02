@@ -78,3 +78,13 @@ PT (caso o post esteja em português):
 > Esse post foi o que me motivou a fazer a versão 2D! Sou animadora 2D e acabei de lançar o Pegbar, um add-on gratuito e open source para o Grease Pencil do Blender 5.x: novo desenho/segurar num clique, casca de cebola com cores diferentes para antes e depois, mesa de luz, folha de exposição, importação de paletas (inclusive Toon Boom) e exportação PSD/GIF. Se testarem, adoraria ouvir o feedback: coffeecat.com.br/pegbar-blender
 
 Nota: o Reddit costuma mal ver autopromoção — seja transparente ("eu fiz"), grátis e peça feedback; leia as regras do subreddit antes (r/blender e r/animation limitam autopromoção).
+
+
+---
+
+## Atualização 0.16.0: três add-ons
+
+Use esta frase curta nos textos acima quando falar de paletas, pincéis e exportação:
+
+- PT: "A Pegbar agora vem em três partes gratuitas: a principal (mesa de animação 2D) e dois complementos opcionais, Paletas e Pincéis e Exportar (vídeo, GIF, PSD e ponte com Photoshop/Krita)."
+- EN: "Pegbar now comes as three free add-ons: the main 2D animation desk, plus two optional ones, Palettes & Brushes and Export (video, GIF, PSD and a bridge to Photoshop/Krita)."

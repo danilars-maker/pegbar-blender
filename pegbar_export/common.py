@@ -54,7 +54,6 @@ class PegbarPanel:
     bl_category = "Pegbar"
 
 
-COFFEE_URL = "https://buymeacoffee.com/studiocoffeecat"
 
 
 LANG_INDEX = {"PT": 0, "EN": 1, "ES": 2}

@@ -2,7 +2,7 @@
 import bpy
 import bpy.utils.previews
 from bpy.props import EnumProperty, IntProperty, BoolProperty
-from .common import COFFEE_URL, T
+from .common import T
 
 
 _enum_cache = {}
@@ -47,7 +47,6 @@ class PEGBAR_EX_Preferences(bpy.types.AddonPreferences):
         lay = self.layout
         lay.prop(self, "language")
         lay.label(text="Pegbar Export · Coffee Cat Studio — coffeecat.com.br")
-        lay.operator("wm.url_open", text=T("support_btn")).url = COFFEE_URL
 
 
 classes = (

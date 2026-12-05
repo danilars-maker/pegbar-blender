@@ -2,7 +2,6 @@
 import bpy
 import bpy.utils.previews
 from .common import P, PegbarPanel, T, active_gp, prefs
-from .brush_ops import LIB_PREFIX, _lib_cache
 from .palette_ops import _active_brush, _pal_lib, palettes_of, swatch_icon, swatch_line
 
 
@@ -20,21 +19,8 @@ class PEGBAR_PT_brushes(PegbarPanel, bpy.types.Panel):
 
     def draw(self, context):
         lay = self.layout
-        row = lay.row(align=True)
-        row.operator("pegbar.import_brushes", text=T("import_brushes"), icon="IMPORT")
-        row.operator("pegbar.scan_brushes", text="", icon="FILE_REFRESH")
-        active = context.tool_settings.gpencil_paint.brush if context.tool_settings.gpencil_paint else None
-        col = lay.column(align=True)
-        last_file = None
-        for fn, name in _lib_cache:
-            if fn != last_file:
-                col.label(text=fn[len(LIB_PREFIX):-6], icon="ASSET_MANAGER")
-                last_file = fn
-            op = col.operator("pegbar.use_brush", text=name, icon="BRUSH_DATA",
-                              depress=bool(active and active.name == name))
-            op.file, op.name = fn, name
-        if not _lib_cache:
-            lay.label(text=T("no_brushes"), icon="INFO")
+        lay.operator("pegbar.import_brushes", text=T("import_brushes"), icon="IMPORT")
+        lay.label(text=T("brushes_where"), icon="INFO")
 
 
 class PEGBAR_PT_colors(PegbarPanel, bpy.types.Panel):
@@ -78,15 +64,15 @@ class PEGBAR_PT_colors(PegbarPanel, bpy.types.Panel):
             brush = _active_brush(context)
             mode = T("pal_fill") if brush is not None and brush.gpencil_brush_type == "FILL" else T("pal_line")
             box.label(text=f"{mode} · {T('pal_hint')}", icon="INFO")
+            box.operator("pegbar.swatch_sync", text=T("sync_colors"), icon="FILE_REFRESH")
             if context.mode == "EDIT_GREASE_PENCIL":
                 box.operator("pegbar.swatch_assign", text=T("pal_assign"), icon="BRUSH_DATA")
-        if _pal_lib:
-            head = lay.row(align=True)
-            head.label(text=T("pal_lib"), icon="ASSET_MANAGER")
-            head.operator("pegbar.palette_scan", text="", icon="FILE_REFRESH")
-            col = lay.column(align=True)
-            for name, path in _pal_lib:
-                col.operator("pegbar.palette_load", text=name, icon="COLOR").path = path
+        head = lay.row(align=True)
+        head.label(text=T("pal_lib"), icon="ASSET_MANAGER")
+        head.operator("pegbar.palette_scan", text="", icon="FILE_REFRESH")
+        col = lay.column(align=True)
+        for name, path in _pal_lib:
+            col.operator("pegbar.palette_load", text=name, icon="COLOR").path = path
 
 
 class PEGBAR_PT_stroke(PegbarPanel, bpy.types.Panel):
@@ -117,8 +103,8 @@ class PEGBAR_PT_stroke(PegbarPanel, bpy.types.Panel):
             r.prop(brush, "use_pressure_strength", text=T("press_strength"), toggle=True)
             if brush.use_smooth_stroke:
                 col.prop(brush, "smooth_stroke_radius", text=T("stab_radius"))
+        lay.operator("pegbar.stroke_active", text=T("stroke_active"), icon="BRUSH_DATA")
         lay.operator("pegbar.stroke_all", text=T("stroke_all"), icon="BRUSHES_ALL")
-        lay.prop(pr, "stroke_auto", text=T("stroke_auto"))
 
 
 classes = (

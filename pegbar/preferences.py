@@ -6,7 +6,6 @@ from .common import T, _enum_cache
 from .templates import _template_items
 from .keymaps import _keymap_style_update
 from .light import _light_opacity_update
-from .ui import COFFEE_URL
 
 
 def _play_items(self, context):
@@ -80,7 +79,6 @@ class PEGBAR_Preferences(bpy.types.AddonPreferences):
         lay.prop(self, "keymap_style")
         lay.label(text="Pegbar · Coffee Cat Studio — coffeecat.com.br")
         row = lay.row(align=True)
-        row.operator("wm.url_open", text=T("support_btn")).url = COFFEE_URL
         row.operator("wm.url_open", text="coffeecat.com.br/pegbar-blender", icon="URL").url = "https://coffeecat.com.br/pegbar-blender/"
 
 

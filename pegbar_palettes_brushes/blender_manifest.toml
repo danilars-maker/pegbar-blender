@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "pegbar_palettes_brushes"
-version = "0.1.0"
+version = "0.1.1"
 name = "Pegbar Palettes & Brushes"
 tagline = "Toon Boom style palettes and brush import for Grease Pencil"
 maintainer = "Coffee Cat Studio"
@@ -9,7 +9,7 @@ type = "add-on"
 
 website = "https://coffeecat.com.br"
 
-tags = ["Grease Pencil", "Paint"]
+tags = ["Grease Pencil"]
 
 blender_version_min = "5.0.0"
 

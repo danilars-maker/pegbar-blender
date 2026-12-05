@@ -2,12 +2,12 @@
 
 
 TXT = {
-    "support_btn":("☕ Pague um café", "☕ Buy us a coffee", "☕ Invítanos un café"),
     "pegbar":     ("Pegbar da camada", "Layer pegbar", "Pegbar de la capa"),
     "brushes":    ("Pincéis", "Brushes", "Pinceles"),
     "import_brushes": ("Importar pincéis (.abr, Procreate)", "Import brushes (.abr, Procreate)", "Importar pinceles (.abr, Procreate)"),
     "brushes_made": ("pincéis importados", "brushes imported", "pinceles importados"),
     "no_brushes": ("Nenhum pincel importado ainda", "No brushes imported yet", "Aún no hay pinceles importados"),
+    "brushes_where": ("Os pincéis aparecem na estante de pincéis", "Brushes show up in the brush asset shelf", "Los pinceles aparecen en el estante de pinceles"),
     "brush_fail": ("Não consegui ler este arquivo", "Could not read this file", "No pude leer este archivo"),
     "colors":     ("Cores", "Colors", "Colores"),
     "pal_import": ("Importar paleta", "Import palette", "Importar paleta"),
@@ -26,8 +26,10 @@ TXT = {
     "press":      ("Pressão da caneta", "Pen pressure", "Presión del lápiz"),
     "press_size": ("Espessura", "Size", "Grosor"),
     "press_strength": ("Opacidade", "Opacity", "Opacidad"),
+    "stroke_active": ("Aplicar ao pincel ativo", "Apply to active brush", "Aplicar al pincel activo"),
+    "stroke_fail": ("Este pincel é somente leitura", "This brush is read-only", "Este pincel es de solo lectura"),
+    "sync_colors": ("Sincronizar linha e tinta", "Sync line and paint", "Sincronizar línea y pintura"),
     "stroke_all": ("Aplicar a todos os pincéis", "Apply to all brushes", "Aplicar a todos los pinceles"),
-    "stroke_auto": ("Usar sempre ao abrir arquivos", "Always use when opening files", "Usar siempre al abrir archivos"),
     "OFF":        ("Sem", "Off", "No"),
     "LIGHT":      ("Leve", "Light", "Suave"),
     "MEDIUM":     ("Médio", "Medium", "Medio"),

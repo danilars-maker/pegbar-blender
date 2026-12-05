@@ -543,32 +543,9 @@ class PEGBAR_PT_settings(PegbarPanel, bpy.types.Panel):
         lay.label(text=T("cfg_hint"), icon="INFO")
 
 
-COFFEE_URL = "https://buymeacoffee.com/studiocoffeecat"
-
-
 def wrap_text(text, width):
     import textwrap
     return textwrap.wrap(text, width) or [""]
-
-
-class PEGBAR_PT_support(PegbarPanel, bpy.types.Panel):
-    bl_order = 102
-    bl_label = "Support Pegbar"
-    bl_parent_id = "PEGBAR_PT_main"
-    bl_options = {"DEFAULT_CLOSED"}
-
-    @classmethod
-    def poll(cls, context):
-        return prefs() is not None
-
-    def draw_header(self, context):
-        self.layout.label(text=T("support"), icon="FUND")
-
-    def draw(self, context):
-        col = self.layout.column(align=True)
-        for chunk in wrap_text(T("support_msg"), 38):
-            col.label(text=chunk)
-        self.layout.operator("wm.url_open", text=T("support_btn")).url = COFFEE_URL
 
 
 class PEGBAR_PT_timing(PegbarPanel, bpy.types.Panel):
@@ -723,8 +700,6 @@ class PEGBAR_PT_mirror(PegbarPanel, bpy.types.Panel):
         row = self.layout.row(align=True)
         row.operator("pegbar.flip_drawing", text=T("flip_draw"), icon="MOD_MIRROR")
         row.operator("pegbar.flip_view", text=T("flip_view"), icon="IMAGE_BACKGROUND")
-        self.layout.separator()
-        self.layout.operator("wm.url_open", text=T("coffee"), icon="FUND").url = COFFEE_URL
 
 
 classes = (
@@ -740,7 +715,6 @@ classes = (
     PEGBAR_PT_lipsync,
     PEGBAR_PT_canvas,
     PEGBAR_PT_settings,
-    PEGBAR_PT_support,
     PEGBAR_PT_timing,
     PEGBAR_PT_light,
     PEGBAR_PT_flipping,

@@ -57,7 +57,6 @@ class _Defaults:
     swatch_cols = 6
     stab_level = "OFF"
     press_curve = "LINEAR"
-    stroke_auto = False
 
 
 def P():

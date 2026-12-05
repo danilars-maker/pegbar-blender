@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "pegbar"
-version = "0.16.0"
+version = "0.16.1"
 name = "Pegbar by Coffee Cat"
 tagline = "Friendly 2D frame-by-frame animation tools for Grease Pencil"
 maintainer = "Coffee Cat Studio"

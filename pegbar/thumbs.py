@@ -223,17 +223,6 @@ def _draw_dope_thumbs():
     gpu.state.blend_set("NONE")
 
 
-@bpy.app.handlers.persistent
-def _redraw_timelines(scene, depsgraph=None):
-    wm = bpy.context.window_manager
-    if not P().dope_thumbs:
-        return
-    for win in wm.windows:
-        for area in win.screen.areas:
-            if area.type == "DOPESHEET_EDITOR":
-                area.tag_redraw()
-
-
 class LayerOperator:
     """Mixin: operators that need an active GP layer."""
     bl_options = {"REGISTER", "UNDO"}
@@ -248,13 +237,10 @@ def register():
     _previews = bpy.utils.previews.new()
     if not bpy.app.background:
         _dope_handle = bpy.types.SpaceDopeSheetEditor.draw_handler_add(_draw_dope_thumbs, (), "WINDOW", "POST_PIXEL")
-    bpy.app.handlers.depsgraph_update_post.append(_redraw_timelines)
 
 
 def unregister():
     global _previews, _dope_handle
-    if _redraw_timelines in bpy.app.handlers.depsgraph_update_post:
-        bpy.app.handlers.depsgraph_update_post.remove(_redraw_timelines)
     if _dope_handle is not None:
         bpy.types.SpaceDopeSheetEditor.draw_handler_remove(_dope_handle, "WINDOW")
         _dope_handle = None

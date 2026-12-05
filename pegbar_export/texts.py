@@ -7,7 +7,6 @@ TXT = {
     "KEYFRAME":   ("Chave", "Key", "Clave"),
     "EXTREME":    ("Extremo", "Extreme", "Extremo"),
     "BREAKDOWN":  ("Intervalo", "Breakdown", "Intermedio"),
-    "support_btn":("☕ Pague um café", "☕ Buy us a coffee", "☕ Invítanos un café"),
     "pegbar":     ("Pegbar da camada", "Layer pegbar", "Pegbar de la capa"),
     "export":     ("Exportar", "Export", "Exportar"),
     "exp_go":     ("Exportar agora", "Export now", "Exportar ahora"),

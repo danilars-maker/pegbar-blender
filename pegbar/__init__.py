@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Pegbar by Coffee Cat — 2D frame-by-frame tools for Grease Pencil (Blender 5.x)
-# https://coffeecat.com.br  ·  https://buymeacoffee.com/studiocoffeecat
+# https://coffeecat.com.br
 
 import bpy
 from . import (

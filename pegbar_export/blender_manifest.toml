@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "pegbar_export"
-version = "0.1.0"
+version = "0.1.1"
 name = "Pegbar Export"
 tagline = "Export video, GIF and PSD from 2D Grease Pencil animation"
 maintainer = "Coffee Cat Studio"

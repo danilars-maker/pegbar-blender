@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1 (Pegbar) · Palettes & Brushes 0.1.1 · Export 0.1.1 — Reviewer fixes
+Changes requested by the extensions.blender.org reviewer.
+- No donation links inside Blender: the "Support Pegbar" panel and the coffee buttons were removed from all three add-ons (the link stays on the website and on GitHub).
+- **Palettes & Brushes**: removed the depsgraph handler (line and paint colors now match when you click **Sync line and paint**), removed the file-load handler that rewrote brush settings (use **Apply to active brush** or **Apply to all brushes** when you want the preset), removed the brush-list scan and its startup timer (imported brushes are assets and show up in the brush asset shelf), removed the "Paint" tag.
+- **Pegbar**: removed the depsgraph handler that redrew the dope sheet thumbnails.
+
 ## 0.16.0 — Split into three add-ons
 At the request of the extensions.blender.org reviewers, Pegbar is now three independent add-ons, each with its own page, so you only install what you use. Nothing was removed; the code was also split into small modules.
 - **Pegbar by Coffee Cat** (`pegbar`): the 2D workspace, drawings, timing, onion skin, light table, flipping, inbetweens, cycles, X-sheet, canvas tools, audio and lip-sync, team settings.

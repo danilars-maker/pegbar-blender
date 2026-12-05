@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import bpy
 import bpy.utils.previews
-from .common import P, T, prefs
+from .common import P, T
 from .palette_ops import _active_brush
 
 
@@ -65,8 +65,17 @@ def _gp_brushes():
     return [b for b in bpy.data.brushes if b.use_paint_grease_pencil and b.library is None]
 
 
-def _stroke_update(self, context):
-    apply_stroke_feel(_active_brush(context))
+class PEGBAR_OT_stroke_active(bpy.types.Operator):
+    """Apply this stabilizer and pressure to the active Grease Pencil brush"""
+    bl_idname = "pegbar.stroke_active"
+    bl_label = "Apply to active brush"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        if not apply_stroke_feel(_active_brush(context)):
+            self.report({"WARNING"}, T("stroke_fail"))
+            return {"CANCELLED"}
+        return {"FINISHED"}
 
 
 class PEGBAR_OT_stroke_all(bpy.types.Operator):
@@ -81,14 +90,8 @@ class PEGBAR_OT_stroke_all(bpy.types.Operator):
         return {"FINISHED"}
 
 
-@bpy.app.handlers.persistent
-def _stroke_on_load(*_):
-    if prefs() is not None and P().stroke_auto:
-        for b in _gp_brushes():
-            apply_stroke_feel(b)
-
-
 classes = (
+    PEGBAR_OT_stroke_active,
     PEGBAR_OT_stroke_all,
 )
 
@@ -98,11 +101,8 @@ def register():
         if issubclass(c, bpy.types.Panel) and "draw_header" in c.__dict__:
             c.bl_label = ""   # the translated title comes from draw_header
         bpy.utils.register_class(c)
-    bpy.app.handlers.load_post.append(_stroke_on_load)
 
 
 def unregister():
-    if _stroke_on_load in bpy.app.handlers.load_post:
-        bpy.app.handlers.load_post.remove(_stroke_on_load)
     for c in reversed(classes):
         bpy.utils.unregister_class(c)

@@ -61,9 +61,6 @@ def _brush_material(name, image, stamped, spacing):
 LIB_PREFIX = "Pegbar - "
 
 
-_lib_cache = []   # [(file name, brush name)]
-
-
 def brush_library():
     """(library name, folder) of the user's asset library where Pegbar keeps imported brushes."""
     libs = bpy.context.preferences.filepaths.asset_libraries
@@ -79,23 +76,6 @@ def brush_library():
     os.makedirs(folder, exist_ok=True)
     lib = libs.new(name="User Library", directory=folder)
     return lib.name, folder
-
-
-def scan_brush_library():
-    global _lib_cache
-    _lib_cache = []
-    try:
-        _name, folder = brush_library()
-    except Exception:
-        return
-    for fn in sorted(os.listdir(folder)):
-        if fn.startswith(LIB_PREFIX) and fn.endswith(".blend"):
-            try:
-                with bpy.data.libraries.load(os.path.join(folder, fn), assets_only=True) as (src, _dst):
-                    names = list(src.brushes)
-            except Exception:
-                continue
-            _lib_cache.extend((fn, n) for n in names)
 
 
 def _make_brush(name, mat, diameter):
@@ -165,38 +145,7 @@ class PEGBAR_OT_import_brushes(bpy.types.Operator):
             bpy.ops.asset.library_refresh()
         except Exception:
             pass
-        scan_brush_library()
         self.report({"INFO"}, f"{len(made)} {T('brushes_made')} → {lib_name}")
-        return {"FINISHED"}
-
-
-class PEGBAR_OT_use_brush(bpy.types.Operator):
-    """Draw with this brush"""
-    bl_idname = "pegbar.use_brush"
-    bl_label = "Use brush"
-    file: bpy.props.StringProperty()
-    name: bpy.props.StringProperty()
-
-    def execute(self, context):
-        lib_name, _folder = brush_library()
-        try:
-            if context.mode != "PAINT_GREASE_PENCIL" and active_gp(context):
-                bpy.ops.object.mode_set(mode="PAINT_GREASE_PENCIL")
-            bpy.ops.brush.asset_activate(asset_library_type="CUSTOM", asset_library_identifier=lib_name,
-                                         relative_asset_identifier=f"{self.file}/Brush/{self.name}")
-        except Exception as e:
-            self.report({"ERROR"}, str(e))
-            return {"CANCELLED"}
-        return {"FINISHED"}
-
-
-class PEGBAR_OT_scan_brushes(bpy.types.Operator):
-    """Look again for brushes imported with Pegbar"""
-    bl_idname = "pegbar.scan_brushes"
-    bl_label = "Refresh brush list"
-
-    def execute(self, context):
-        scan_brush_library()
         return {"FINISHED"}
 
 
@@ -224,8 +173,6 @@ class PEGBAR_OT_use_material(bpy.types.Operator):
 
 classes = (
     PEGBAR_OT_import_brushes,
-    PEGBAR_OT_use_brush,
-    PEGBAR_OT_scan_brushes,
     PEGBAR_OT_use_material,
 )
 
@@ -235,8 +182,6 @@ def register():
         if issubclass(c, bpy.types.Panel) and "draw_header" in c.__dict__:
             c.bl_label = ""   # the translated title comes from draw_header
         bpy.utils.register_class(c)
-    if not bpy.app.background:
-        bpy.app.timers.register(lambda: (scan_brush_library(), None)[1], first_interval=1.0)
 
 
 def unregister():

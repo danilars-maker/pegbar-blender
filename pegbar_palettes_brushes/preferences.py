@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import bpy
 import bpy.utils.previews
-from bpy.props import EnumProperty, IntProperty, BoolProperty
-from .common import COFFEE_URL, T
-from .stroke_feel import _stroke_update
+from bpy.props import EnumProperty, IntProperty
+from .common import T
 
 
 _enum_cache = {}
@@ -30,15 +29,13 @@ class PEGBAR_PB_Preferences(bpy.types.AddonPreferences):
         default="PT")
 
     swatch_cols: IntProperty(name="Swatch columns", min=2, max=12, default=6)
-    stab_level: EnumProperty(name="Stabilizer", items=_stab_items, default=0, update=_stroke_update)
-    press_curve: EnumProperty(name="Pressure", items=_press_items, default=1, update=_stroke_update)
-    stroke_auto: BoolProperty(name="Always use", default=False)
+    stab_level: EnumProperty(name="Stabilizer", items=_stab_items, default=0)
+    press_curve: EnumProperty(name="Pressure", items=_press_items, default=1)
 
     def draw(self, context):
         lay = self.layout
         lay.prop(self, "language")
         lay.label(text="Pegbar Palettes & Brushes · Coffee Cat Studio — coffeecat.com.br")
-        lay.operator("wm.url_open", text=T("support_btn")).url = COFFEE_URL
 
 
 classes = (

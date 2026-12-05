@@ -158,13 +158,6 @@ def sync_swatches():
     return changed
 
 
-def _sync_handler(scene, depsgraph=None):
-    try:
-        sync_swatches()
-    except Exception:
-        pass
-
-
 def swatch_icon(line):
     if _previews is None or line.grease_pencil is None:
         return 0
@@ -418,7 +411,19 @@ class PEGBAR_OT_palette_scan(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class PEGBAR_OT_swatch_sync(bpy.types.Operator):
+    """Make the line and paint of each color match, after editing one of them"""
+    bl_idname = "pegbar.swatch_sync"
+    bl_label = "Sync line and paint"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        sync_swatches()
+        return {"FINISHED"}
+
+
 classes = (
+    PEGBAR_OT_swatch_sync,
     PEGBAR_OT_palette_import,
     PEGBAR_OT_palette_load,
     PEGBAR_OT_palette_save,
@@ -437,14 +442,10 @@ def register():
             c.bl_label = ""   # the translated title comes from draw_header
         bpy.utils.register_class(c)
     _previews = bpy.utils.previews.new()
-    bpy.app.handlers.depsgraph_update_post.append(_sync_handler)
-    scan_palette_library()
 
 
 def unregister():
     global _previews
-    if _sync_handler in bpy.app.handlers.depsgraph_update_post:
-        bpy.app.handlers.depsgraph_update_post.remove(_sync_handler)
     _sw_icons.clear()
     if _previews is not None:
         bpy.utils.previews.remove(_previews)

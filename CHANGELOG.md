@@ -1,5 +1,8 @@
 # Changelog
 
+## Palettes and Brushes 0.1.2
+- Add-on name changed from "Pegbar Palettes & Brushes" to "Pegbar Palettes and Brushes", because the ampersand showed as "&amp;" on extensions.blender.org. No change in features.
+
 ## 0.16.1 (Pegbar) · Palettes & Brushes 0.1.1 · Export 0.1.1 — Reviewer fixes
 Changes requested by the extensions.blender.org reviewer.
 - No donation links inside Blender: the "Support Pegbar" panel and the coffee buttons were removed from all three add-ons (the link stays on the website and on GitHub).
